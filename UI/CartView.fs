@@ -12,6 +12,9 @@ type CartControls =
         Items: ListBox
         CountLabel: Label
         TotalLabel: Label
+        AddButton: Button
+        RemoveButton: Button
+        CheckoutButton: Button
     }
 
 module CartView =
@@ -53,8 +56,45 @@ module CartView =
         totalLabel.ForeColor <- purple
         totalLabel.TextAlign <- ContentAlignment.MiddleLeft
 
+        let addButton = new Button()
+        addButton.Text <- "+ Add One"
+        addButton.Dock <- DockStyle.Bottom
+        addButton.Height <- 42
+        addButton.BackColor <- Color.FromArgb(235, 230, 255)
+        addButton.ForeColor <- purple
+        addButton.Font <- new Font("Segoe UI", 10.0f, FontStyle.Bold)
+        addButton.FlatStyle <- FlatStyle.Flat
+        addButton.FlatAppearance.BorderSize <- 0
+        addButton.Cursor <- Cursors.Hand
+
+        let removeButton = new Button()
+        removeButton.Text <- "− Remove One"
+        removeButton.Dock <- DockStyle.Bottom
+        removeButton.Height <- 42
+        removeButton.BackColor <- Color.FromArgb(255, 240, 242)
+        removeButton.ForeColor <- Color.FromArgb(210, 55, 75)
+        removeButton.Font <- new Font("Segoe UI", 10.0f, FontStyle.Bold)
+        removeButton.FlatStyle <- FlatStyle.Flat
+        removeButton.FlatAppearance.BorderSize <- 0
+        removeButton.Cursor <- Cursors.Hand
+
+        let checkoutButton = new Button()
+        checkoutButton.Text <- "CHECKOUT  →"
+        checkoutButton.Dock <- DockStyle.Bottom
+        checkoutButton.Height <- 50
+        checkoutButton.BackColor <- purple
+        checkoutButton.ForeColor <- Color.White
+        checkoutButton.Font <- new Font("Segoe UI", 11.0f, FontStyle.Bold)
+        checkoutButton.FlatStyle <- FlatStyle.Flat
+        checkoutButton.FlatAppearance.BorderSize <- 0
+        checkoutButton.FlatAppearance.MouseOverBackColor <- Color.FromArgb(88, 56, 195)
+        checkoutButton.Cursor <- Cursors.Hand
+
         // Add in this order so the docked controls keep their intended positions.
         cartPanel.Controls.Add(cartList)
+        cartPanel.Controls.Add(checkoutButton)
+        cartPanel.Controls.Add(removeButton)
+        cartPanel.Controls.Add(addButton)
         cartPanel.Controls.Add(totalLabel)
         cartPanel.Controls.Add(cartCount)
         cartPanel.Controls.Add(cartTitle)
@@ -64,4 +104,7 @@ module CartView =
             Items = cartList
             CountLabel = cartCount
             TotalLabel = totalLabel
+            AddButton = addButton
+            RemoveButton = removeButton
+            CheckoutButton = checkoutButton
         }
