@@ -108,3 +108,30 @@ module CartView =
             RemoveButton = removeButton
             CheckoutButton = checkoutButton
         }
+
+    // Render grouped product quantities and recalculate the cart summary.
+    let refresh (controls: CartControls) (cart: Cart.ShoppingCart) =
+        controls.Items.Items.Clear()
+
+        cart
+        |> List.distinct
+        |> List.iter (fun productName ->
+            match ProductCatalog.findProductByName productName with
+            | Some product ->
+                let quantity =
+                    cart
+                    |> List.filter (fun name ->
+                        String.Equals(name, productName, StringComparison.OrdinalIgnoreCase)
+                    )
+                    |> List.length
+
+                controls.Items.Items.Add(
+                    sprintf "%s  x%d   |   %.2f EGP each" product.Name quantity product.Price
+                ) |> ignore
+            | None -> ()
+        )
+
+        let total = Cart.calculateTotal cart
+        controls.TotalLabel.Text <- sprintf "Total: %.2f EGP" total
+        controls.CountLabel.Text <-
+            sprintf "%d items · %d products" (List.length cart) controls.Items.Items.Count
