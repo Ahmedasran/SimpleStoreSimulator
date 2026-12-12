@@ -57,4 +57,16 @@ module ProductCatalog =
             }
         ]
 
+// Return all available products.
+    let getAllProducts () =
+        products
 
+    // Search for a product by its name.
+    let findProductByName (name: string) =
+        products
+        |> List.tryFind (fun product ->
+            product.Name.Equals(
+                name,
+                System.StringComparison.OrdinalIgnoreCase
+            )
+        )
