@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- F# compile order matters: dependencies must appear before files that use them. -->
+  <ItemGroup>
+    <Compile Include="Models/Product.fs" />
+    <Compile Include="Data/ProductCatalog.fs" />
+    <Compile Include="Logic/Cart.fs" />
+    <Compile Include="UI/ProductCard.fs" />
+    <Compile Include="UI/CartView.fs" />
+    <Compile Include="UI/MainForm.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\\**\\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
